@@ -3,65 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WebBuilder SMP Pro - Ukuran Dinamis</title>
+    <title>WebBuilder SMP - Professional Edition</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
     <style>
         .canvas-placeholder:empty::before {
-            content: 'Tarik elemen ke sini untuk mulai mendesain website!';
+            content: 'Tarik elemen ke sini untuk mendesain website!';
             color: #94a3b8; display: flex; justify-content: center; align-items: center;
             height: 300px; border: 3px dashed #cbd5e1; border-radius: 15px; text-align: center; padding: 20px;
         }
-        .element-item { cursor: grab; transition: all 0.2s; }
-        .element-item:active { cursor: grabbing; }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         
-        /* Ukuran Khusus */
-        .size-compact { padding: 0.75rem 1.5rem !important; } /* Untuk Nav & Footer */
-        .size-normal { padding: 1.5rem !important; }    /* Untuk yang lain */
+        /* Gaya Header/Footer Full Width sesuai referensi gambar terakhir */
+        .header-footer-style { text-align: center; padding: 60px 20px !important; width: 100%; transition: all 0.3s; }
+        .nav-style { text-align: center; padding: 20px !important; width: 100%; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .section-style { padding: 40px !important; border-radius: 15px; margin: 30px auto !important; max-width: 900px; background: white; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+        
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; }
+        .video-container iframe, .video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
     </style>
 </head>
 <body class="bg-slate-100 font-sans text-slate-800">
 
-    <header class="bg-indigo-700 text-white p-4 shadow-md flex justify-between items-center sticky top-0 z-50">
-        <h1 class="text-2xl font-black tracking-tight">🛠️ HTML 5 APPS - GPS <span class="text-xs font-normal bg-indigo-500 px-2 py-1 rounded ml-2">SMART SIZE</span></h1>
-        <div class="flex gap-3">
-            <button onclick="checkChallenge()" class="bg-yellow-400 hover:bg-yellow-500 text-indigo-900 px-4 py-2 rounded-xl font-bold transition shadow-lg">🏆 Cek Project</button>
-            <button onclick="resetCanvas()" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-xl text-sm transition text-white">Mulai Ulang</button>
+    <header class="bg-indigo-800 text-white p-4 shadow-xl flex justify-between items-center sticky top-0 z-50">
+        <h1 class="text-xl font-black tracking-tighter flex items-center gap-2">
+            <span class="bg-white text-indigo-800 px-2 py-0.5 rounded shadow">HTML5</span> GPS APPS
+        </h1>
+        <div class="flex gap-2">
+            <button onclick="copyCode()" class="bg-emerald-500 hover:bg-emerald-600 px-4 py-2 rounded-xl text-sm font-bold transition shadow-lg text-white">Salin Script</button>
+            <button onclick="resetCanvas()" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-xl text-sm transition text-white font-bold">Mulai Ulang</button>
         </div>
     </header>
 
-    <div class="flex h-[calc(100vh-72px)]">
-        <aside class="w-72 bg-white border-r shadow-inner p-5 overflow-y-auto custom-scrollbar">
-            <h2 class="text-sm font-bold text-slate-400 uppercase mb-4 tracking-widest">📦 Elemen</h2>
-            <div id="toolbox" class="grid grid-cols-1 gap-2">
-                <div data-type="header" class="element-item p-3 bg-purple-600 text-white rounded-lg font-bold text-center">Header</div>
-                <div data-type="nav" class="element-item p-2 bg-blue-600 text-white rounded-lg font-bold text-center text-sm italic">Nav (Kecil)</div>
-                <div data-type="section" class="element-item p-3 bg-emerald-600 text-white rounded-lg font-bold text-center">Section</div>
-                <div data-type="article" class="element-item p-3 bg-cyan-600 text-white rounded-lg font-bold text-center">Article</div>
-                <div data-type="aside" class="element-item p-3 bg-pink-600 text-white rounded-lg font-bold text-center text-xs">Aside</div>
-                <div data-type="footer" class="element-item p-2 bg-orange-600 text-white rounded-lg font-bold text-center text-sm italic">Footer (Kecil)</div>
-            </div>
-
-            <div class="mt-8 p-4 bg-slate-50 rounded-2xl border-2 border-slate-100">
-                <h2 class="text-[10px] font-bold text-slate-400 uppercase mb-2">Tips Pro:</h2>
-                <p class="text-[11px] text-slate-500 leading-relaxed italic">
-                    "Navigasi dan Footer dibuat lebih tipis secara otomatis agar tampilan webmu lebih seimbang!"
-                </p>
+    <div class="flex h-[calc(100vh-68px)]">
+        <aside class="w-64 bg-white border-r p-6 overflow-y-auto custom-scrollbar shadow-inner">
+            <h2 class="text-[10px] font-bold text-slate-400 uppercase mb-5 tracking-widest text-center">Komponen Web</h2>
+            <div id="toolbox" class="space-y-3">
+                <div data-type="header" class="p-3 bg-slate-900 text-white rounded-xl font-bold text-center cursor-grab border-2 border-transparent hover:border-indigo-500 transition">Header</div>
+                <div data-type="nav" class="p-3 bg-slate-800 text-white rounded-xl font-bold text-center cursor-grab border-2 border-transparent hover:border-indigo-500 italic transition">Navigasi</div>
+                <div data-type="section" class="p-3 bg-white border-2 border-slate-200 rounded-xl font-bold text-center cursor-grab hover:border-indigo-500 text-slate-600 transition">Section</div>
+                <div data-type="article" class="p-3 bg-white border-2 border-slate-200 rounded-xl font-bold text-center cursor-grab hover:border-indigo-500 text-slate-600 transition">Article</div>
+                <div data-type="footer" class="p-3 bg-slate-900 text-white rounded-xl font-bold text-center cursor-grab border-2 border-transparent hover:border-indigo-500 italic transition">Footer</div>
             </div>
         </aside>
 
-        <main class="flex-1 p-8 overflow-y-auto bg-slate-100 custom-scrollbar">
-            <div id="canvas" class="canvas-placeholder bg-white min-h-full rounded-2xl shadow-xl p-8 space-y-4 border-2 border-white"></div>
+        <main class="flex-1 p-0 overflow-y-auto bg-slate-200 custom-scrollbar flex flex-col items-center">
+            <div id="canvas" class="canvas-placeholder w-full min-h-full transition-all flex flex-col"></div>
         </main>
 
-        <aside class="w-[450px] bg-slate-900 flex flex-col shadow-2xl">
-            <div class="p-4 bg-slate-800 text-white flex justify-between items-center border-b border-slate-700">
-                <span class="font-mono text-xs text-emerald-400">📄 index.html</span>
-                <button onclick="copyCode()" class="text-[10px] bg-slate-700 px-3 py-1 rounded-full hover:bg-slate-600 transition">Copy</button>
+        <aside class="w-[450px] bg-slate-900 flex flex-col border-l border-slate-800 shadow-2xl">
+            <div class="p-4 bg-slate-800 text-slate-300 flex items-center gap-2 border-b border-slate-700">
+                <div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div>
+                <span class="font-mono text-[10px] ml-2 tracking-widest uppercase font-bold text-emerald-400">Preview_Code.html</span>
             </div>
-            <pre id="code-display" class="flex-1 p-6 font-mono text-[12px] text-blue-300 overflow-auto whitespace-pre-wrap custom-scrollbar"></pre>
+            <pre id="code-display" class="flex-1 p-8 font-mono text-[11px] text-blue-300 overflow-auto whitespace-pre-wrap custom-scrollbar leading-relaxed"></pre>
         </aside>
     </div>
 
@@ -70,107 +66,139 @@
         const codeDisplay = document.getElementById('code-display');
         const toolbox = document.getElementById('toolbox');
 
-        new Sortable(toolbox, { group: { name: 'shared', pull: 'clone', put: false }, sort: false, animation: 150 });
+        new Sortable(toolbox, { group: { name: 'web', pull: 'clone', put: false }, sort: false, animation: 150 });
         new Sortable(canvas, { 
-            group: 'shared', 
-            animation: 150, 
-            handle: '.drag-handle',
+            group: 'web', animation: 200, handle: '.drag-handle',
             onAdd: (evt) => { setupElement(evt.item, evt.item.getAttribute('data-type')); updateCode(); },
             onUpdate: () => updateCode()
         });
 
         function setupElement(item, type) {
             const id = 'el-' + Date.now();
-            const isCompact = (type === 'nav' || type === 'footer');
+            const isFull = (type === 'header' || type === 'footer' || type === 'nav');
             item.id = id;
-            item.className = `relative rounded-2xl shadow-sm border border-slate-100 bg-white group transition-all mb-4 ${isCompact ? 'size-compact' : 'size-normal'}`;
             
-            const defTitle = type.toUpperCase();
-            const defContent = type === 'nav' ? 'Home | Photo | About' : `Isi konten ${type}...`;
+            // Setting Class Tampilan sesuai permintaan gambar referensi
+            if (type === 'nav') {
+                item.className = "relative group transition-all nav-style bg-slate-800 text-white border-b border-slate-700";
+            } else if (isFull) {
+                item.className = "relative group transition-all header-footer-style bg-slate-900 text-white";
+            } else {
+                item.className = "relative group transition-all section-style";
+            }
+
+            const defTitle = type === 'header' ? 'YOUR NAME' : (type === 'footer' ? '© 2026 - Created By' : type.toUpperCase());
+            const defBody = type === 'header' ? 'Welcome to my website 😎' : (type === 'nav' ? 'Home | Photo | About' : 'Tuliskan deskripsi singkat tentang diri kamu di sini.');
 
             item.innerHTML = `
-                <div class="drag-handle absolute -left-3 top-1/2 -translate-y-1/2 bg-white shadow-md rounded-full p-1 cursor-move opacity-0 group-hover:opacity-100 transition border text-xs">⠿</div>
+                <div class="drag-handle absolute left-6 top-6 bg-indigo-500 text-white rounded-lg px-2 py-1 opacity-0 group-hover:opacity-100 transition shadow-lg text-[10px] font-bold z-20">⠿ GESER</div>
                 
-                <div class="flex justify-between items-center mb-2">
-                    <span class="text-[9px] font-black uppercase text-indigo-300">&lt;${type}&gt;</span>
-                    <div class="flex gap-2 items-center">
-                        <input type="color" oninput="changeBgColor('${id}', this.value)" class="w-4 h-4 rounded cursor-pointer border-none bg-transparent">
-                        <button onclick="addMedia('${id}')" class="text-[9px] bg-emerald-100 text-emerald-600 px-2 py-0.5 rounded-full font-bold">+ Media</button>
-                        <button onclick="this.closest('.relative').remove(); updateCode();" class="text-red-300 hover:text-red-500 text-xs">✕</button>
-                    </div>
+                <div class="absolute right-6 top-6 flex gap-2 items-center z-20 opacity-0 group-hover:opacity-100 transition">
+                    <input type="color" oninput="changeColor('${id}', this.value)" class="w-6 h-6 rounded-lg cursor-pointer border-2 border-white/20 bg-transparent" title="Ganti Warna Latar">
+                    <button onclick="showMediaMenu('${id}')" class="text-[10px] bg-emerald-500 text-white px-3 py-1.5 rounded-lg font-bold hover:bg-emerald-600 transition shadow-lg">+ MEDIA</button>
+                    <button onclick="this.closest('.relative').remove(); updateCode();" class="bg-red-500 text-white w-7 h-7 rounded-lg font-bold shadow-lg flex items-center justify-center hover:bg-red-600 transition">✕</button>
                 </div>
 
-                <div class="flex flex-col gap-1">
-                    <div contenteditable="true" oninput="updateCode()" class="el-title outline-none font-black text-slate-800 leading-tight ${isCompact ? 'text-sm' : 'text-xl'}">
+                <div class="max-w-4xl mx-auto py-4">
+                    <div contenteditable="true" oninput="updateCode()" class="el-title outline-none font-black tracking-tight leading-tight mb-3 ${type === 'header' ? 'text-5xl' : 'text-2xl'}">
                         ${defTitle}
                     </div>
-                    <div contenteditable="true" oninput="updateCode()" class="el-body outline-none text-slate-500 leading-relaxed ${isCompact ? 'text-[10px]' : 'text-sm'}">
-                        ${defContent}
+                    <div contenteditable="true" oninput="updateCode()" class="el-body outline-none font-medium opacity-70 ${type === 'nav' ? 'text-xl' : 'text-base'}">
+                        ${defBody}
                     </div>
+                    <div class="media-slot mt-8 grid grid-cols-1 gap-6 max-w-3xl mx-auto"></div>
                 </div>
-
-                <div class="media-slot mt-2 grid grid-cols-1 gap-2"></div>
+                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 text-[8px] opacity-20 font-mono font-bold tracking-widest">&lt;${type}&gt;</div>
             `;
         }
 
-        function changeBgColor(id, color) {
-            const el = document.getElementById(id);
-            el.style.backgroundColor = color;
-            const brightness = parseInt(color.replace('#',''), 16);
-            const isDark = (brightness < 0xffffff/2);
-            el.querySelector('.el-title').style.color = isDark ? 'white' : '#1e293b';
-            el.querySelector('.el-body').style.color = isDark ? '#cbd5e1' : '#64748b';
-            updateCode();
-        }
+        // FUNGSI MENU 3 PILIHAN (URL Gambar, YouTube/URL Video, Upload Lokal)
+        function showMediaMenu(parentId) {
+            const choice = prompt("Pilih Jenis Media:\n1. URL Gambar\n2. URL YouTube / Video Online\n3. Upload File Lokal (Komputer)");
+            if (!choice) return;
 
-        function addMedia(parentId) {
-            const choice = prompt("1. URL Gambar\n2. URL Video\n3. Upload Lokal");
             const slot = document.querySelector(`#${parentId} .media-slot`);
-            if (choice === '3') {
-                const input = document.createElement('input'); input.type = 'file';
-                input.onchange = e => renderMedia(slot, e.target.files[0].type.includes('video') ? 'video' : 'img', URL.createObjectURL(e.target.files[0]));
+
+            if (choice === "1") {
+                const url = prompt("Masukkan URL Gambar:", "https://picsum.photos/800/400");
+                if(url) renderMedia(slot, 'img', url);
+            } else if (choice === "2") {
+                const url = prompt("Masukkan Link YouTube atau Video URL:", "https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+                if(url) {
+                    let type = 'video';
+                    let finalUrl = url;
+                    if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                        type = 'youtube';
+                        const videoId = url.split('v=')[1]?.split('&')[0] || url.split('/').pop();
+                        finalUrl = `https://www.youtube.com/embed/${videoId}`;
+                    }
+                    renderMedia(slot, type, finalUrl);
+                }
+            } else if (choice === "3") {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*,video/*';
+                input.onchange = e => {
+                    const file = e.target.files[0];
+                    const localUrl = URL.createObjectURL(file);
+                    renderMedia(slot, file.type.includes('video') ? 'video' : 'img', localUrl);
+                };
                 input.click();
-            } else if (choice === '1' || choice === '2') {
-                const t = choice === '1' ? 'img' : 'video';
-                const u = prompt(`URL ${t}:`, t === 'img' ? 'https://picsum.photos/400/100' : 'https://www.w3schools.com/html/mov_bbb.mp4');
-                if(u) renderMedia(slot, t, u);
             }
         }
 
         function renderMedia(container, type, url) {
             const div = document.createElement('div');
-            div.className = "relative rounded-lg overflow-hidden group/m";
-            div.innerHTML = `
-                <button onclick="this.parentElement.remove(); updateCode();" class="absolute top-1 right-1 bg-red-500 text-white w-5 h-5 rounded-full z-10 opacity-0 group-hover/m:opacity-100 transition text-[10px]">✕</button>
-                ${type === 'img' ? `<img src="${url}" class="w-full">` : `<video controls muted class="w-full bg-black h-24 object-cover"><source src="${url}"></video>`}
-            `;
+            div.className = "relative rounded-2xl overflow-hidden shadow-2xl group/m border-4 border-white/10";
+            let content = "";
+            if (type === 'youtube') {
+                content = `<div class="video-container"><iframe src="${url}" frameborder="0" allowfullscreen></iframe></div>`;
+            } else if (type === 'img') {
+                content = `<img src="${url}" class="w-full block hover:scale-105 transition duration-500">`;
+            } else {
+                content = `<div class="video-container"><video controls muted class="w-full block"><source src="${url}"></video></div>`;
+            }
+            div.innerHTML = `<button onclick="this.parentElement.remove(); updateCode();" class="absolute top-3 right-3 bg-red-500 text-white w-8 h-8 rounded-full z-30 opacity-0 group-hover/m:opacity-100 transition shadow-xl font-bold">✕</button>${content}<div class="hidden m-url">${url}</div><div class="hidden m-type">${type}</div>`;
             container.appendChild(div);
             updateCode();
         }
 
+        function changeColor(id, color) {
+            const el = document.getElementById(id);
+            el.style.backgroundColor = color;
+            const b = parseInt(color.replace('#',''), 16);
+            el.style.color = (b < 0xffffff/1.5) ? 'white' : '#1e293b';
+            updateCode();
+        }
+
         function updateCode() {
-            let html = "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: sans-serif; padding: 20px; }\n    header, section, article, aside { padding: 30px; margin-bottom: 10px; border-radius: 8px; }\n    nav, footer { padding: 10px 20px; margin-bottom: 10px; border-radius: 8px; font-size: 0.9em; }\n    nav a { text-decoration: none; margin: 0 5px; }\n  </style>\n</head>\n<body>\n\n";
+            let html = "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f8fafc; }\n    header, footer { background: #0f172a; color: white; text-align: center; padding: 80px 20px; }\n    nav { background: #1e293b; color: white; text-align: center; padding: 20px; border-top: 1px solid #334155; }\n    nav a { text-decoration: none; color: #6366f1; font-weight: bold; margin: 0 20px; font-size: 1.1em; }\n    section, article { max-width: 900px; margin: 40px auto; padding: 50px; background: white; border-radius: 20px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }\n    img { max-width: 100%; border-radius: 12px; margin-top: 25px; }\n    .vid { position: relative; padding-bottom: 56.25%; height: 0; margin-top: 25px; border-radius: 12px; overflow: hidden; }\n    .vid iframe, .vid video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }\n  </style>\n</head>\n<body>\n\n";
             
             Array.from(canvas.children).forEach(el => {
-                const type = el.querySelector('span').innerText.replace(/[<>]/g, '').toLowerCase();
+                const type = el.querySelector('.tracking-widest').innerText.replace(/[<>]/g, '').toLowerCase();
                 const title = el.querySelector('.el-title').innerText;
                 const body = el.querySelector('.el-body').innerText;
-                const bg = el.style.backgroundColor;
-                const style = bg ? ` style="background-color: ${bg}; color: ${el.querySelector('.el-title').style.color}"` : "";
-                
-                html += `  <${type}${style}>\n`;
+                const bg = el.style.backgroundColor || (type.includes('nav') ? '#1e293b' : (type.includes('section') || type.includes('article') ? 'white' : '#0f172a'));
+                const color = el.style.color || (bg === 'white' ? '#1e293b' : 'white');
+
+                html += `  <${type} style="background-color: ${bg}; color: ${color};">\n`;
                 if (type === 'nav') {
                     html += "    ";
                     body.split('|').forEach((m, i, a) => {
                         const n = m.trim();
-                        if(n) html += `<a href="#${n.toLowerCase()}">${n}</a>${i < a.length - 1 ? ' | ' : ''}`;
+                        if(n) html += `<a href="#">${n}</a>${i < a.length - 1 ? ' ' : ''}`;
                     });
                     html += "\n";
                 } else {
-                    html += `    <h2>${title}</h2>\n    <p>${body}</p>\n`;
+                    html += `    <h1>${title}</h1>\n    <p>${body}</p>\n`;
                 }
-                el.querySelectorAll('.media-slot img, .media-slot video').forEach(m => {
-                    html += m.tagName === 'IMG' ? `    <img src="${m.src}" style="max-width:100%;">\n` : `    <video controls style="width:100%"><source src="${m.querySelector('source').src}"></video>\n`;
+
+                el.querySelectorAll('.media-slot > div').forEach(mDiv => {
+                    const mUrl = mDiv.querySelector('.m-url').innerText;
+                    const mType = mDiv.querySelector('.m-type').innerText;
+                    if(mType === 'youtube') html += `    <div class="vid"><iframe src="${mUrl}" frameborder="0" allowfullscreen></iframe></div>\n`;
+                    else if(mType === 'img') html += `    <img src="${mUrl}">\n`;
+                    else html += `    <div class="vid"><video controls><source src="${mUrl}"></video></div>\n`;
                 });
                 html += `  </${type}>\n\n`;
             });
@@ -178,15 +206,8 @@
             codeDisplay.textContent = html;
         }
 
-        function checkChallenge() {
-            const c = codeDisplay.textContent;
-            if(c.includes('<header') && c.includes('<footer')) alert("🌟 HEBAT! Struktur webmu sudah seimbang!");
-            else alert("💡 Tip: Pastikan ada Header dan Footer ya!");
-        }
-
-        function resetCanvas() { if(confirm("Mulai dari awal?")) { canvas.innerHTML = ''; updateCode(); } }
-        function copyCode() { navigator.clipboard.writeText(codeDisplay.textContent); alert("Script disalin!"); }
-        
+        function resetCanvas() { if(confirm("Hapus semua desain?")) { canvas.innerHTML = ''; updateCode(); } }
+        function copyCode() { navigator.clipboard.writeText(codeDisplay.textContent); alert("Script HTML Berhasil Disalin!"); }
         updateCode();
     </script>
 </body>
